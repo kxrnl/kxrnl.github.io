@@ -1,12 +1,25 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body {
+    animation: fadeIn 1s ease-in forwards;
+}
+
 section {
-    border: 2px solid #303030;
+    border: 2px solid var(--line);
     padding: 18px;
 }
 
 #left_side {
     max-width: 320px;
     width: 100%;
-    color: black;
 
     display: flex;
     flex-direction: column;
@@ -22,9 +35,7 @@ section {
 #pfp {
     width: 150px;
     max-width: 100%;
-    border: 2px solid black;
-
-    cursor: pointer;
+    border: 2px solid var(--text);
 }
 
 #info {
@@ -46,10 +57,47 @@ section {
     gap: 12px;
 }
 
-a::after {
-    padding-left: 8px;
-    content: "//";
-    text-decoration: none;
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 2.5rem;
+    width: 100%;
+    justify-content: center;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+.skills i {
+    position: relative;
+    /* color: var(--text); */
+}
+
+.skills i:hover {
+    color: var(--muted);
+}
+
+.skills i::after {
+    content: attr(data-tip);
+    position: absolute;
+    /* bottom: -80%; */
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    background: var(--text);
+    color: var(--bg);
+    font-family: 'Akira', monospace;
+    font-size: 0.75rem;
+    font-style: normal;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+.skills i:hover::after {
+    opacity: 1;
 }
 
 @media (max-width: 600px) {
@@ -59,6 +107,7 @@ a::after {
 
     #left_side {
         max-width: 100%;
+        gap: 20px;
     }
 
     #pfp_holder {
@@ -72,6 +121,7 @@ a::after {
     #info {
         grid-template-columns: 1fr;
         gap: 10px;
+        text-align: center;
     }
 
     .school_label {
@@ -82,10 +132,19 @@ a::after {
         padding: 12px;
         justify-content: center;
     }
+
 }
 
 @media (max-width: 400px) {
     #pfp {
         width: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .skills {
+        animation: none;
     }
 }

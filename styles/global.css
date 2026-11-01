@@ -1,8 +1,16 @@
 @font-face {
     font-family: 'Akira';
-    src: url(../assets/Akira.otf) format("opentype");
+    src: url('../assets/Akira.otf') format("opentype");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --bg: #fff;
+    --text: #000;
+    --muted: #5a5a5a;
+    --line: #303030;
 }
 
 *,
@@ -29,7 +37,8 @@ body {
     padding: 20px;
 
     font-family: 'Akira', monospace;
-    background-color: white;
+    background-color: var(--bg);
+    color: var(--text);
     gap: 50px;
     display: grid;
     place-items: center;
@@ -38,9 +47,9 @@ body {
 
 fieldset {
     width: 100%;
-    max-width: 700px;
+    max-width: 780px;
     padding: 10px;
-    border-color: #303030;
+    border-color: var(--line);
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -60,20 +69,34 @@ fieldset .avatar {
     gap: 12px;
 }
 
-a {
-    color: black;
-}
-
 p,
 h5 {
-    color: #5a5a5a
+    color: var(--muted);
 }
 
-legend::before {
-    padding: 3px;
-    content: "";
+a {
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+    margin-right: 1.5rem;
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
+a:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+a::after {
+    content: "//";
+    position: absolute;
+    left: 100%;
+    padding-left: 8px;
+    pointer-events: none;
+}
+
+legend::before,
 legend::after {
     padding: 3px;
     content: "";
